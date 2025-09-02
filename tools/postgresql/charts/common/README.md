@@ -163,7 +163,7 @@ data:
               key: {{ include "common.secrets.key" (dict "existingSecret" .Values.existingSecret "key" "password") }}
 ...
 
-# values.yaml
+# configmap-values.yaml
 ---
 name: mySecret
 keyMapping:

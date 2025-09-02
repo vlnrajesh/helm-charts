@@ -11,7 +11,7 @@ Usage:
 {{ include "common.secrets.name" (dict "existingSecret" .Values.path.to.the.existingSecret "defaultNameSuffix" "mySuffix" "context" $) }}
 
 Params:
-  - existingSecret - ExistingSecret/String - Optional. The path to the existing secrets in the values.yaml given by the user
+  - existingSecret - ExistingSecret/String - Optional. The path to the existing secrets in the configmap-values.yaml given by the user
     to be used instead of the default one. Allows for it to be of type String (just the secret name) for backwards compatibility.
     +info: https://github.com/bitnami/charts/tree/main/bitnami/common#existingsecret
   - defaultNameSuffix - String - Optional. It is used only if we have several secrets in the same deployment.
@@ -44,7 +44,7 @@ Usage:
 {{ include "common.secrets.key" (dict "existingSecret" .Values.path.to.the.existingSecret "key" "keyName") }}
 
 Params:
-  - existingSecret - ExistingSecret/String - Optional. The path to the existing secrets in the values.yaml given by the user
+  - existingSecret - ExistingSecret/String - Optional. The path to the existing secrets in the configmap-values.yaml given by the user
     to be used instead of the default one. Allows for it to be of type String (just the secret name) for backwards compatibility.
     +info: https://github.com/bitnami/charts/tree/main/bitnami/common#existingsecret
   - key - String - Required. Name of the key in the secret.
@@ -72,7 +72,7 @@ Usage:
 Params:
   - secret - String - Required - Name of the 'Secret' resource where the password is stored.
   - key - String - Required - Name of the key in the secret.
-  - providedValues - List<String> - Required - The path to the validating value in the values.yaml, e.g: "mysql.password". Will pick first parameter with a defined value.
+  - providedValues - List<String> - Required - The path to the validating value in the configmap-values.yaml, e.g: "mysql.password". Will pick first parameter with a defined value.
   - length - int - Optional - Length of the generated random password.
   - strong - Boolean - Optional - Whether to add symbols to the generated random password.
   - chartName - String - Optional - Name of the chart used when said chart is deployed as a subchart.
@@ -83,8 +83,8 @@ Params:
 The order in which this function returns a secret password:
   1. Already existing 'Secret' resource
      (If a 'Secret' resource is found under the name provided to the 'secret' parameter to this function and that 'Secret' resource contains a key with the name passed as the 'key' parameter to this function then the value of this existing secret password will be returned)
-  2. Password provided via the values.yaml
-     (If one of the keys passed to the 'providedValues' parameter to this function is a valid path to a key in the values.yaml and has a value, the value of the first key with a value will be returned)
+  2. Password provided via the configmap-values.yaml
+     (If one of the keys passed to the 'providedValues' parameter to this function is a valid path to a key in the configmap-values.yaml and has a value, the value of the first key with a value will be returned)
   3. Randomly generated secret password
      (A new random secret password with the length specified in the 'length' parameter will be generated and returned)
 
@@ -147,7 +147,7 @@ Usage:
 Params:
   - secret - String - Required - Name of the 'Secret' resource where the password is stored.
   - key - String - Required - Name of the key in the secret.
-  - defaultValue - String - Required - The path to the validating value in the values.yaml, e.g: "mysql.password". Will pick first parameter with a defined value.
+  - defaultValue - String - Required - The path to the validating value in the configmap-values.yaml, e.g: "mysql.password". Will pick first parameter with a defined value.
   - context - Context - Required - Parent context.
 
 */}}
